@@ -132,9 +132,10 @@ func sampleCloneRuntimeConfig() *Config {
 		SDKConfig: SDKConfig{
 			APIKeys: []string{"client-key"},
 			Streaming: StreamingConfig{
-				KeepAliveSeconds:      3,
-				BootstrapRetries:      2,
-				SendKeepAliveBeforeFT: true,
+				KeepAliveSeconds:         3,
+				BootstrapRetries:         2,
+				SendKeepAliveBeforeFT:    true,
+				StreamIdleTimeoutSeconds: 45,
 			},
 		},
 		Home: HomeConfig{

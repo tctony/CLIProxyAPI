@@ -856,7 +856,8 @@ func (e *CodexWebsocketsExecutor) streamCodexDuplex(
 		// A business rejection followed by EOF with nothing outstanding stays terminal.
 		terminalBusinessRejection := false
 		for {
-			kind, payload, errRead := readCodexWebsocketMessage(streamCtx, sess, conn, readCh)
+			// A duplex connection may wait between turns for client tool results or a new request.
+			kind, payload, errRead := readCodexWebsocketMessage(streamCtx, sess, conn, readCh, 0)
 			if errRead != nil {
 				preserveClassification := false
 				select {
